@@ -1,0 +1,11 @@
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+pillow
+onnx  # optional, only for benchmark_latency.py --onnx
+kaggle  # optional, for downloading datasets

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.npy
+data/mrlEyes_2018_01/
+data/cache/
+results/**/preds_*.csv
+results/**/split_*.csv

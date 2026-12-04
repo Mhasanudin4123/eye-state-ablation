@@ -1,0 +1,176 @@
+{
+  "config": {
+    "data_root": "data/mrlEyes_2018_01",
+    "model": "mobilenetv3_small_100",
+    "split": "xsensor",
+    "img_size": 96,
+    "aug": "strong",
+    "epochs": 20,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "wd": 0.05,
+    "patience": 5,
+    "seed": 2,
+    "pretrained": 1,
+    "freeze_backbone": false,
+    "class_weight": false,
+    "max_train": 0,
+    "external": [],
+    "out": "results",
+    "exp": "E3",
+    "workers": 4,
+    "tag": "",
+    "cache_dir": "data/cache"
+  },
+  "run": "mobilenetv3_small_100_xsensor_96px_strong_s2",
+  "train_time_s": 290.8569595813751,
+  "epochs_run": 17,
+  "params_total": 1519906,
+  "params_trainable": 1519906,
+  "n_subject_overlap_train_test": 0,
+  "temperature": 1.6400268077850342,
+  "test": {
+    "n": 14120,
+    "accuracy": 0.9764872521246459,
+    "balanced_accuracy": 0.9762766522198738,
+    "f1_macro": 0.9764664303858472,
+    "recall_closed": 0.995097352570388,
+    "precision_closed": 0.9598702877989461,
+    "recall_open": 0.9574559518693597,
+    "brier": 0.018612300977110863,
+    "ece": 0.009443806090706107,
+    "confusion_matrix": [
+      [
+        7104,
+        35
+      ],
+      [
+        297,
+        6684
+      ]
+    ],
+    "auc": 0.9989549004793774
+  },
+  "test_calibrated_ece": 0.009610373773757203,
+  "subgroups": {
+    "gender": {
+      "0": {
+        "n": 14120,
+        "accuracy": 0.9764872521246459,
+        "f1_macro": 0.9764664303858472,
+        "recall_closed": 0.995097352570388,
+        "ece": 0.009443806090706107
+      }
+    },
+    "glasses": {
+      "0": {
+        "n": 12175,
+        "accuracy": 0.9802053388090349,
+        "f1_macro": 0.9801882090264523,
+        "recall_closed": 0.9990247074122237,
+        "ece": 0.009019698435765777
+      },
+      "1": {
+        "n": 1945,
+        "accuracy": 0.9532133676092545,
+        "f1_macro": 0.9531657785112699,
+        "recall_closed": 0.9706180344478217,
+        "ece": 0.016512224698740884
+      }
+    },
+    "reflections": {
+      "0": {
+        "n": 12811,
+        "accuracy": 0.9776754351728983,
+        "f1_macro": 0.9776316189832992,
+        "recall_closed": 0.9980179905473395,
+        "ece": 0.009464370116594942
+      },
+      "1": {
+        "n": 90,
+        "accuracy": 0.9777777777777777,
+        "f1_macro": 0.9637389202256245,
+        "recall_closed": 1.0,
+        "ece": 0.028842292891608303
+      },
+      "2": {
+        "n": 1219,
+        "accuracy": 0.9639048400328137,
+        "f1_macro": 0.9637025607709382,
+        "recall_closed": 0.9609929078014184,
+        "ece": 0.01812504866359855
+      }
+    },
+    "lighting": {
+      "0": {
+        "n": 10571,
+        "accuracy": 0.9737962349824993,
+        "f1_macro": 0.9737838243800485,
+        "recall_closed": 0.9937677053824363,
+        "ece": 0.011022979506547726
+      },
+      "1": {
+        "n": 3549,
+        "accuracy": 0.9845026768103691,
+        "f1_macro": 0.9844581318657781,
+        "recall_closed": 0.9989154013015185,
+        "ece": 0.009193897062571938
+      }
+    },
+    "sensor": {
+      "1": {
+        "n": 14120,
+        "accuracy": 0.9764872521246459,
+        "f1_macro": 0.9764664303858472,
+        "recall_closed": 0.995097352570388,
+        "ece": 0.009443806090706107
+      }
+    }
+  },
+  "external": {
+    "sensor2": {
+      "n": 11992,
+      "accuracy": 0.9665610406937959,
+      "balanced_accuracy": 0.9504052571873429,
+      "f1_macro": 0.8555262980399969,
+      "recall_closed": 0.9325259515570934,
+      "precision_closed": 0.5982241953385128,
+      "recall_open": 0.9682845628175925,
+      "brier": 0.0273149274289608,
+      "ece": 0.013743227421044545,
+      "confusion_matrix": [
+        [
+          539,
+          39
+        ],
+        [
+          362,
+          11052
+        ]
+      ],
+      "auc": 0.9900867659033434
+    },
+    "sensor3": {
+      "n": 2764,
+      "accuracy": 0.9989146164978292,
+      "balanced_accuracy": 0.997124040742291,
+      "f1_macro": 0.9976834565778016,
+      "recall_closed": 0.9946666666666667,
+      "precision_closed": 0.9973262032085561,
+      "recall_open": 0.9995814148179154,
+      "brier": 0.0017287075752392411,
+      "ece": 0.005844791054553162,
+      "confusion_matrix": [
+        [
+          373,
+          2
+        ],
+        [
+          1,
+          2388
+        ]
+      ],
+      "auc": 0.9999888377284778
+    }
+  }
+}

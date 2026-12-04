@@ -1,0 +1,131 @@
+{
+  "config": {
+    "data_root": "data/mrlEyes_2018_01",
+    "model": "mobilenetv3_small_100",
+    "split": "subjectkfold",
+    "img_size": 96,
+    "aug": "strong",
+    "epochs": 20,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "wd": 0.05,
+    "patience": 5,
+    "seed": 2,
+    "pretrained": 1,
+    "freeze_backbone": false,
+    "class_weight": false,
+    "max_train": 5000,
+    "external": [],
+    "out": "results",
+    "exp": "E7c",
+    "workers": 4,
+    "tag": "_n5000",
+    "cache_dir": "data/cache"
+  },
+  "run": "mobilenetv3_small_100_subjectkfold_96px_strong_s2_n5000",
+  "train_time_s": 119.08588409423828,
+  "epochs_run": 20,
+  "params_total": 1519906,
+  "params_trainable": 1519906,
+  "n_subject_overlap_train_test": 0,
+  "temperature": 1.3745042085647583,
+  "test": {
+    "n": 9221,
+    "accuracy": 0.9405704370458735,
+    "balanced_accuracy": 0.9354134966630834,
+    "f1_macro": 0.9347917204572932,
+    "recall_closed": 0.9526113799432672,
+    "precision_closed": 0.9558011049723757,
+    "recall_open": 0.9182156133828996,
+    "brier": 0.04811727628111839,
+    "ece": 0.027820243376245904,
+    "confusion_matrix": [
+      [
+        5709,
+        284
+      ],
+      [
+        264,
+        2964
+      ]
+    ],
+    "auc": 0.9789176023411038
+  },
+  "test_calibrated_ece": 0.016366044335530225,
+  "subgroups": {
+    "gender": {
+      "0": {
+        "n": 9221,
+        "accuracy": 0.9405704370458735,
+        "f1_macro": 0.9347917204572932,
+        "recall_closed": 0.9526113799432672,
+        "ece": 0.027820243376245904
+      }
+    },
+    "glasses": {
+      "0": {
+        "n": 6084,
+        "accuracy": 0.9644970414201184,
+        "f1_macro": 0.9623589862627073,
+        "recall_closed": 0.9583551597695128,
+        "ece": 0.01217721819995185
+      },
+      "1": {
+        "n": 3137,
+        "accuracy": 0.8941664010200829,
+        "f1_macro": 0.8724256909574823,
+        "recall_closed": 0.9425287356321839,
+        "ece": 0.06412259296205038
+      }
+    },
+    "reflections": {
+      "0": {
+        "n": 8118,
+        "accuracy": 0.953559990145356,
+        "f1_macro": 0.9460949367881204,
+        "recall_closed": 0.9569624755468611,
+        "ece": 0.02030734513363365
+      },
+      "1": {
+        "n": 477,
+        "accuracy": 0.8909853249475891,
+        "f1_macro": 0.8877484522645813,
+        "recall_closed": 0.9233576642335767,
+        "ece": 0.06839750760256375
+      },
+      "2": {
+        "n": 626,
+        "accuracy": 0.8099041533546326,
+        "f1_macro": 0.7182814160429911,
+        "recall_closed": 0.78125,
+        "ece": 0.1327718455380144
+      }
+    },
+    "lighting": {
+      "0": {
+        "n": 7964,
+        "accuracy": 0.9414866901054746,
+        "f1_macro": 0.9295515726154353,
+        "recall_closed": 0.9611130931145202,
+        "ece": 0.028214993502613576
+      },
+      "1": {
+        "n": 1257,
+        "accuracy": 0.9347653142402546,
+        "f1_macro": 0.9204651378128954,
+        "recall_closed": 0.8294573643410853,
+        "ece": 0.03603784323876682
+      }
+    },
+    "sensor": {
+      "1": {
+        "n": 9221,
+        "accuracy": 0.9405704370458735,
+        "f1_macro": 0.9347917204572932,
+        "recall_closed": 0.9526113799432672,
+        "ece": 0.027820243376245904
+      }
+    }
+  },
+  "external": {}
+}
