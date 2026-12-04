@@ -1,0 +1,9 @@
+{
+  "dataset": "YawDD",
+  "window_s": 60.0,
+  "target_fps": 5.0,
+  "baseline_quantile": 0.8,
+  "closed_fraction_of_baseline": 0.3,
+  "min_face_frames": 100,
+  "n_videos": 29
+}

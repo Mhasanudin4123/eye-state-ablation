@@ -1,0 +1,13 @@
+{
+  "endpoint": "test accuracy",
+  "alpha": 0.05,
+  "deltas": [
+    0.01,
+    0.02
+  ],
+  "primary": "80 minus 96, strong augmentation, full training set, delta 0.01",
+  "pairing": "fold index 0-4, subject assignment fixed",
+  "tost": "two one-sided paired t tests; 90 percent CI inside the margin",
+  "superiority": "one-sided paired t and exact Wilcoxon, pre-specified direction",
+  "note": "two-sided exact Wilcoxon on five folds cannot reach p < 0.05"
+}

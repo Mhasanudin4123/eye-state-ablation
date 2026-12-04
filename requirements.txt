@@ -7,5 +7,7 @@ scikit-learn
 scipy
 matplotlib
 pillow
+opencv-python  # validate_eq1_temporal.py
+mediapipe  # validate_eq1_temporal.py
 onnx  # optional, only for benchmark_latency.py --onnx
 kaggle  # optional, for downloading datasets
