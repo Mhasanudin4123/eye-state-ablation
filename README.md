@@ -11,7 +11,7 @@ The images are the MRL Eye set: 84,898 near-infrared images, 37 subjects, three 
 
 Unpack the archive so that `data/mrlEyes_2018_01` contains the subject folders. The loader accepts filenames of the form `s0001_00001_0_0_0_0_0_01.png`. Eye state is the fifth underscore field: 0 is closed and 1 is open.
 
-This deposit does not include the images, the model checkpoints, or the per-image prediction files. Every finished run has a `metrics.json`. Aggregates are in `results/summary.csv` and `results/all_runs.csv`.
+This deposit does not include the images or the model checkpoints. The resolution-run test predictions used for the closed-frame share are included. Every finished run has a `metrics.json`. Aggregates are in `results/summary.csv` and `results/all_runs.csv`.
 
 ## Subject folds
 
@@ -49,9 +49,13 @@ Early stopping watches validation cross-entropy. Training stops after five epoch
 
 `src/validate_eq1_temporal.py` scores the YawDD dash-camera videos. `results/eq1_temporal/` contains `protocol.json`, `summary.csv`, and `windows.csv`. The video column is a path under the dash subset, such as `Dash/Female/1-FemaleNoGlasses.avi`. Frame scores and the videos themselves are not included. The script needs OpenCV and MediaPipe.
 
+`results/eq1_sust_full/release_summary.json` stores the 0.45-cut real-drive summary used for the video residual table. The clips are public and are not included.
+
 ## Closure percentage
 
-`src/closure_proportion.py` reads `preds_test.csv` from the resolution runs. Those prediction files are not in this deposit. The table computed from them is `results/closure_proportion.csv`. Bias is the predicted closed share minus the labeled closed share.
+`src/closure_proportion.py` reads `preds_test.csv` from the resolution runs. Those 50 prediction files, and the matching subject splits, are in this deposit. The table computed from them is `results/closure_proportion.csv`. Bias is the predicted closed share minus the labeled closed share. A frame is closed when `p_open` is below 0.5. That cut was not fit to a cost or to a rare-closure prior.
+
+`src/video_residuals.py` rebuilds `results/mva_stage1/video_residuals.csv`. It reads the closed-frame table, `results/ear_audit/windows_yawdd_0.45.csv`, and `results/eq1_sust_full/release_summary.json`. The paired 24-minus-96 shift at a stated share of 7.5% is in `results/mva_stage1/primary_endpoint.csv`.
 
 ## Latency
 
@@ -59,4 +63,4 @@ Early stopping watches validation cross-entropy. Training stops after five epoch
 
 ## Not included
 
-Checkpoints (`*.pt`) and per-image predictions are omitted because of size. The color photographs used for the cross-domain check are not included. `results/E4/color_eye_boxes.csv` lists every scored photograph by file name and SHA-256 digest, with the eye-pair box and the two square crops. The digest of that table is `results/E4/color_eye_boxes.csv.sha256`. `results/E4/e4_summary.csv` and `results/E4/e4_runs.csv` are the zero-shot scores. `src/export_color_boxes.py` rebuilds the box table when a local copy of the photographs is present.
+Checkpoints (`*.pt`) are omitted because of size. Predictions from ablation cells other than the resolution runs are not required to recompute the closed-frame table and are not included. The color photographs used for the cross-domain check are not included. `results/E4/color_eye_boxes.csv` lists every scored photograph by file name and SHA-256 digest, with the eye-pair box and the two square crops. The digest of that table is `results/E4/color_eye_boxes.csv.sha256`. `results/E4/e4_summary.csv` and `results/E4/e4_runs.csv` are the zero-shot scores. `src/export_color_boxes.py` rebuilds the box table when a local copy of the photographs is present.

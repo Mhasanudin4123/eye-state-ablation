@@ -4,5 +4,4 @@ __pycache__/
 *.npy
 data/mrlEyes_2018_01/
 data/cache/
-results/**/preds_*.csv
-results/**/split_*.csv
+results/**/preds_test_*.csv
