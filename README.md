@@ -11,7 +11,7 @@ The images are the MRL Eye set: 84,898 near-infrared images, 37 subjects, three 
 
 Unpack the archive so that `data/mrlEyes_2018_01` contains the subject folders. The loader accepts filenames of the form `s0001_00001_0_0_0_0_0_01.png`. Eye state is the fifth underscore field: 0 is closed and 1 is open.
 
-This deposit does not include the images or the model checkpoints. The resolution-run test predictions used for the closed-frame share are included. Every finished run has a `metrics.json`. Aggregates are in `results/summary.csv` and `results/all_runs.csv`.
+This deposit does not include the images. Checkpoints are omitted because of their size. The 50 resolution-run test predictions used for the closed-frame share are included. Predictions from the other ablation cells are not included. Every finished run has a `metrics.json`. Aggregates are in `results/summary.csv` and `results/all_runs.csv`.
 
 ## Subject folds
 
@@ -63,4 +63,4 @@ Early stopping watches validation cross-entropy. Training stops after five epoch
 
 ## Not included
 
-Checkpoints (`*.pt`) are omitted because of size. Predictions from ablation cells other than the resolution runs are not required to recompute the closed-frame table and are not included. The color photographs used for the cross-domain check are not included. `results/E4/color_eye_boxes.csv` lists every scored photograph by file name and SHA-256 digest, with the eye-pair box and the two square crops. The digest of that table is `results/E4/color_eye_boxes.csv.sha256`. `results/E4/e4_summary.csv` and `results/E4/e4_runs.csv` are the zero-shot scores. `src/export_color_boxes.py` rebuilds the box table when a local copy of the photographs is present.
+Checkpoints are omitted because of their size. The 50 resolution-run test predictions used for the closed-frame share are included. Predictions from the other ablation cells are not included. The color photographs used for the cross-domain check are not included. `results/E4/color_eye_boxes.csv` lists every scored photograph by file name and SHA-256 digest, with the eye-pair box and the two square crops. The digest of that table is `results/E4/color_eye_boxes.csv.sha256`. `results/E4/e4_summary.csv` and `results/E4/e4_runs.csv` are the zero-shot scores. `src/export_color_boxes.py` rebuilds the box table when a local copy of the photographs is present.
